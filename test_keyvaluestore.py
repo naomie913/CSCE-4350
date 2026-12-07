@@ -22,6 +22,7 @@ class KeyValueStoreTests(unittest.TestCase):
         self.assertEqual(self.run_command("SET greeting hello"), ["OK"])
         self.run_command('SET greeting "hello again"')
         self.assertEqual(self.run_command("GET greeting"), ["hello again"])
+        self.assertEqual(self.run_command("GET missing"), [""])
 
         reopened = KeyValueStore(self.path)
         self.assertEqual(reopened.execute("GET greeting")[0], ["hello again"])
@@ -67,7 +68,7 @@ class KeyValueStoreTests(unittest.TestCase):
             ["apple", "apricot", "banana", "END"],
         )
         self.assertEqual(self.run_command("EXPIRE apple 0"), ["1"])
-        self.assertEqual(self.run_command("GET apple"), ["(nil)"])
+        self.assertEqual(self.run_command("GET apple"), [""])
         self.assertEqual(self.run_command("DEL banana"), ["1"])
         self.run_command("FLUSHDB")
         self.assertEqual(self.run_command("EXISTS apricot"), ["0"])

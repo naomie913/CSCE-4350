@@ -185,7 +185,11 @@ class KeyValueStore:
         if command == "GET":
             self._check(args, 1, 1)
             entry = self._get(args[0])
-            return [entry.value if entry and entry.kind == "string" else "(nil)"], False
+            if entry is None:
+                return [""], False
+            if entry.kind != "string":
+                raise ValueError(f"{args[0]} is not a string")
+            return [entry.value], False
         if command == "DEL":
             self._check(args, 1, 1)
             exists = self._get(args[0]) is not None
